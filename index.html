@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="romantic">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ink &amp; Ideas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nunito+Sans:wght@400;600&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ===== TEMAS: para cambiar colores, editá solo estas variables ===== */
+:root{--bg:#fbf3f1;--panel:#fff;--ink:#3d2a2f;--accent:#c2577a;--muted:#9a7d84;--line:#ecd9d9;--onaccent:#fff}
+[data-theme=academia]{--bg:#1d1416;--panel:#2a1c1f;--ink:#eadfd3;--accent:#c0566a;--muted:#a8958a;--line:#43302f;--onaccent:#fff}
+[data-theme=sketch]{--bg:#f6f4ee;--panel:#fffefb;--ink:#2b2b2b;--accent:#3a5a8c;--muted:#7a7a72;--line:#d8d4c8;--onaccent:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Nunito Sans',system-ui,sans-serif;line-height:1.5}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;margin:0;font-weight:600}
+h1{font-size:2.4rem}h2{font-size:1.6rem}h3{font-size:1.25rem}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+nav.side{background:var(--panel);border-right:1px solid var(--line);padding:1.5rem 1rem;display:flex;flex-direction:column;gap:.25rem;position:sticky;top:0;height:100vh}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;padding:0 .5rem}
+.tag{color:var(--muted);font-size:.75rem;padding:0 .5rem 1rem}
+nav.side a{padding:.55rem .75rem;border-radius:8px;color:inherit;text-decoration:none}
+nav.side a.on{background:var(--accent);color:var(--onaccent)}
+nav.side a:not(.on):hover{background:var(--bg)}
+.soon{color:var(--muted);font-size:.85rem;padding:.3rem .75rem;opacity:.7}
+.sp{flex:1}
+.mini{display:flex;flex-direction:column;gap:.4rem;font-size:.85rem}
+.mini select,.mini button{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.4rem .6rem;text-align:left}
+main{padding:2rem clamp(1rem,4vw,3rem);max-width:1100px;width:100%}
+.btn{background:var(--accent);color:var(--onaccent);border:0;border-radius:8px;padding:.55rem 1rem;font-weight:600}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:.3rem .7rem;font-size:.85rem}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.head{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.quote{color:var(--muted);font-family:'Lora',serif;font-style:italic;margin:.4rem 0 0}
+.stats{display:flex;gap:2.5rem;margin:1.5rem 0 2rem;flex-wrap:wrap}
+.stats b{font-family:'Cormorant Garamond',serif;font-size:2.4rem;display:block;line-height:1}
+.stats span{color:var(--muted);font-size:.85rem}
+.sec{margin:2rem 0 .8rem}
+.list{background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.item{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 1rem;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.item:last-child{border:0}
+.item:hover{background:var(--bg)}
+.item small,.muted{color:var(--muted)}
+.empty{padding:1.5rem;color:var(--muted);text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.2rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.cover{height:110px;padding:.8rem;display:flex;align-items:end;color:#fff;font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;line-height:1.1}
+.cb{padding:.8rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.cb p{margin:0;font-size:.85rem;color:var(--muted);flex:1}
+.pill{display:inline-block;font-size:.75rem;border:1px solid var(--line);border-radius:99px;padding:0 .6rem;color:var(--muted)}
+/* editor */
+.ed{display:grid;grid-template-columns:230px 1fr;gap:1.5rem;align-items:start}
+.chs{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem;display:flex;flex-direction:column;gap:.3rem}
+.chs a{padding:.4rem .6rem;border-radius:6px;color:inherit;text-decoration:none;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chs a.on{background:var(--bg);font-weight:600;border-left:3px solid var(--accent)}
+.tb{display:flex;gap:.3rem;flex-wrap:wrap;margin-bottom:.8rem;position:sticky;top:0;background:var(--bg);padding:.4rem 0;z-index:2}
+.tb button{background:var(--panel);border:1px solid var(--line);border-radius:6px;min-width:2.2rem;padding:.3rem .6rem}
+.ctitle{width:100%;border:0;background:transparent;font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;padding:.3rem 0}
+.page{background:var(--panel);border:1px solid var(--line);border-radius:12px;min-height:60vh;padding:2rem clamp(1rem,4vw,3rem);font-family:'Lora',Georgia,serif;font-size:1.1rem;line-height:1.8;outline:0}
+.page h1,.page h2{margin:1rem 0 .5rem}
+.status{display:flex;justify-content:space-between;color:var(--muted);font-size:.85rem;margin-top:.6rem}
+body.focus nav.side,body.focus .chs,body.focus .tb .hide{display:none}
+body.focus .app,body.focus .ed{grid-template-columns:1fr}
+body.focus main{margin:auto}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);width:min(440px,92vw);padding:1.5rem}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+dialog label{display:block;margin:.8rem 0 .2rem;font-size:.85rem;color:var(--muted)}
+dialog input,dialog select,dialog textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.5rem}
+@media(max-width:760px){
+ .app{grid-template-columns:1fr;padding-bottom:64px}
+ nav.side{position:fixed;bottom:0;left:0;right:0;top:auto;height:auto;flex-direction:row;padding:.4rem;z-index:5;border:0;border-top:1px solid var(--line);justify-content:space-around}
+ nav.side .logo,.tag,.soon,.sp,.mini{display:none}
+ .ed{grid-template-columns:1fr}
+ h1{font-size:2rem}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="side">
+    <div class="logo">ink &amp; ideas.</div>
+    <div class="tag">tu universo creativo</div>
+    <a href="#/" id="n-home">Mi escritorio</a>
+    <a href="#/projects" id="n-proj">Mis proyectos</a>
+    <div class="soon">Personajes · pronto</div>
+    <div class="soon">World building · pronto</div>
+    <div class="soon">Inspiración · pronto</div>
+    <div class="sp"></div>
+    <div class="mini">
+      <select id="theme" aria-label="Tema">
+        <option value="romantic">Romantic</option>
+        <option value="academia">Dark academia</option>
+        <option value="sketch">Sketchbook</option>
+      </select>
+      <button id="exp">Descargar copia</button>
+      <button id="imp">Importar copia</button>
+      <input type="file" id="file" accept=".json" hidden>
+    </div>
+  </nav>
+  <main id="view"></main>
+</div>
+
+<dialog id="dlg">
+  <form method="dialog" id="pf">
+    <h2 id="dt">Nuevo proyecto</h2>
+    <label for="f-title">Título</label><input id="f-title" required maxlength="80">
+    <label for="f-type">Tipo</label>
+    <select id="f-type"></select>
+    <label for="f-genre">Género</label><input id="f-genre" maxlength="40" placeholder="Fantasía, romance…">
+    <label for="f-desc">Descripción</label><textarea id="f-desc" rows="3" maxlength="300"></textarea>
+    <label for="f-status">Estado</label>
+    <select id="f-status"></select>
+    <div class="row" style="margin-top:1.2rem;justify-content:flex-end">
+      <button type="button" class="btn alt" id="cancel">Cancelar</button>
+      <button class="btn" id="ok">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+const KEY='inkideas_v1';
+const TYPES=['Novela','Cuento','Colección de relatos','Poesía','Diario personal','Fanfiction','Proyecto de fantasía','Proyecto experimental'];
+const STATES=['Idea','Escribiendo','Revisando','Terminado'];
+const QUOTES=['Escribir es descubrir lo que todavía no sabías que pensabas.','Una página imperfecta se puede corregir; una en blanco, no.','Hoy basta con una frase.','Todo mundo empezó con una idea pequeña.','Primero escribí; después, decidí si estaba bien.'];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,10);
+const empty={projects:[],theme:'romantic'};
+let S=load();
+function load(){try{return Object.assign({},empty,JSON.parse(localStorage.getItem(KEY)))}catch(e){return{...empty}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){alert('No se pudo guardar. Descargá una copia y liberá espacio.')}}
+const txt=h=>{const d=document.createElement('div');d.innerHTML=h||'';return d.innerText||d.textContent||''};
+const wc=h=>{const t=txt(h).trim();return t?t.split(/\s+/).length:0};
+const pWords=p=>p.chapters.reduce((n,c)=>n+wc(c.html),0);
+const ago=t=>{const m=Math.round((Date.now()-t)/6e4);if(m<1)return'recién';if(m<60)return`hace ${m} min`;const h=Math.round(m/60);if(h<24)return`hace ${h} h`;return`hace ${Math.round(h/24)} d`};
+const hue=id=>[...id].reduce((a,c)=>a+c.charCodeAt(0),0)%360;
+const proj=id=>S.projects.find(p=>p.id===id);
+let timer=null,cur=null;
+
+/* ---------- Guardado ---------- */
+function flush(){if(cur){clearTimeout(timer);cur();cur=null}}
+
+/* ---------- Rutas ---------- */
+function route(){
+  flush();
+  document.body.classList.remove('focus');
+  const [,r,a,b]=location.hash.split('/');
+  $('#n-home').classList.toggle('on',!r);
+  $('#n-proj').classList.toggle('on',r==='projects'||r==='editor');
+  if(r==='projects')viewProjects();
+  else if(r==='editor')viewEditor(a,b);
+  else viewHome();
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+
+/* ---------- Escritorio ---------- */
+function viewHome(){
+  const all=[];
+  S.projects.forEach(p=>p.chapters.forEach(c=>all.push({p,c})));
+  all.sort((x,y)=>y.c.updated-x.c.updated);
+  const last=all[0];
+  const q=QUOTES[new Date().getDate()%QUOTES.length];
+  const total=S.projects.reduce((n,p)=>n+pWords(p),0);
+  $('#view').innerHTML=`
+  <div class="head"><div><h1>Mi escritorio</h1><p class="quote">“${q}”</p></div>
+    <div class="row">
+      ${last?`<a class="btn" style="text-decoration:none" href="#/editor/${last.p.id}/${last.c.id}">Seguir escribiendo</a>`:''}
+      <button class="btn ${last?'alt':''}" id="np">Nuevo proyecto</button>
+    </div></div>
+  <div class="stats">
+    <div><b>${S.projects.length}</b><span>proyectos</span></div>
+    <div><b>${total.toLocaleString('es-AR')}</b><span>palabras escritas</span></div>
+    <div><b>${S.projects.filter(p=>p.status==='Escribiendo').length}</b><span>en curso</span></div>
+  </div>
+  <h2 class="sec">Actividad reciente</h2>
+  <div class="list">${all.length?all.slice(0,6).map(({p,c})=>`
+    <a class="item" href="#/editor/${p.id}/${c.id}"><span>${esc(c.title||'Sin título')}<br><small>${esc(p.title)}</small></span><small>${ago(c.updated)}</small></a>`).join(''):'<div class="empty">Todavía no escribiste nada. Creá un proyecto para empezar.</div>'}</div>
+  <h2 class="sec">Tus proyectos</h2>
+  ${S.projects.length?`<div class="grid">${[...S.projects].sort((a,b)=>b.updated-a.updated).slice(0,4).map(card).join('')}</div>`:'<div class="list"><div class="empty">Aún no hay proyectos.</div></div>'}`;
+  $('#np').onclick=()=>openProj();
+  bindCards();
+}
+
+/* ---------- Proyectos ---------- */
+function card(p){
+  return `<div class="card"><div class="cover" style="background:linear-gradient(140deg,hsl(${hue(p.id)} 45% 45%),hsl(${(hue(p.id)+40)%360} 40% 32%))">${esc(p.title)}</div>
+  <div class="cb"><div class="row"><span class="pill">${esc(p.type)}</span><span class="pill">${esc(p.status)}</span></div>
+  <p>${esc(p.desc)||'Sin descripción'}</p>
+  <small class="muted">${pWords(p).toLocaleString('es-AR')} palabras · ${p.chapters.length} cap.</small>
+  <div class="row"><a class="btn sm" style="text-decoration:none" href="#/editor/${p.id}">Abrir</a>
+  <button class="btn alt sm" data-edit="${p.id}">Editar</button>
+  <button class="btn alt sm" data-del="${p.id}">Borrar</button></div></div></div>`;
+}
+function bindCards(){
+  document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openProj(b.dataset.edit));
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
+    const p=proj(b.dataset.del);
+    if(confirm(`¿Borrar "${p.title}" y todos sus capítulos? No se puede deshacer.`)){S.projects=S.projects.filter(x=>x!==p);save();route()}
+  });
+}
+function viewProjects(){
+  $('#view').innerHTML=`<div class="head"><div><h1>Mis proyectos</h1><p class="quote">Novelas, cuentos, colecciones y todo lo demás.</p></div>
+  <button class="btn" id="np">Nuevo proyecto</button></div>
+  ${S.projects.length?`<div class="grid">${[...S.projects].sort((a,b)=>b.updated-a.updated).map(card).join('')}</div>`:'<div class="list"><div class="empty">Tu biblioteca está vacía. Creá tu primer proyecto.</div></div>'}`;
+  $('#np').onclick=()=>openProj();
+  bindCards();
+}
+let editing=null;
+function openProj(id){
+  editing=id?proj(id):null;
+  $('#dt').textContent=editing?'Editar proyecto':'Nuevo proyecto';
+  $('#f-title').value=editing?.title||'';
+  $('#f-type').value=editing?.type||TYPES[0];
+  $('#f-genre').value=editing?.genre||'';
+  $('#f-desc').value=editing?.desc||'';
+  $('#f-status').value=editing?.status||STATES[0];
+  $('#dlg').showModal();
+}
+$('#f-type').innerHTML=TYPES.map(t=>`<option>${t}</option>`).join('');
+$('#f-status').innerHTML=STATES.map(t=>`<option>${t}</option>`).join('');
+$('#cancel').onclick=()=>$('#dlg').close();
+$('#pf').onsubmit=e=>{
+  e.preventDefault();
+  const d={title:$('#f-title').value.trim(),type:$('#f-type').value,genre:$('#f-genre').value.trim(),desc:$('#f-desc').value.trim(),status:$('#f-status').value,updated:Date.now()};
+  if(!d.title)return;
+  if(editing)Object.assign(editing,d);
+  else{const p={id:uid(),created:Date.now(),chapters:[{id:uid(),title:'Capítulo 1',html:'',updated:Date.now()}],...d};S.projects.push(p);editing=p}
+  save();$('#dlg').close();
+  location.hash.startsWith('#/projects')||location.hash===''||location.hash==='#/'?route():route();
+};
+
+/* ---------- Editor ---------- */
+function viewEditor(pid,cid){
+  const p=proj(pid);
+  if(!p){location.hash='#/projects';return}
+  if(!p.chapters.length)p.chapters.push({id:uid(),title:'Capítulo 1',html:'',updated:Date.now()});
+  const i=Math.max(0,p.chapters.findIndex(c=>c.id===cid));
+  const c=p.chapters[i];
+  $('#view').innerHTML=`
+  <div class="head"><div><a href="#/projects" class="muted" style="text-decoration:none">← Mis proyectos</a><h2>${esc(p.title)}</h2></div></div>
+  <div class="ed">
+   <aside class="chs"><h3>Capítulos</h3>
+    ${p.chapters.map(x=>`<a href="#/editor/${p.id}/${x.id}" data-c="${x.id}" class="${x===c?'on':''}">${esc(x.title||'Sin título')}</a>`).join('')}
+    <button class="btn sm" id="addc" style="margin-top:.6rem">+ Capítulo</button>
+    <div class="row"><button class="btn alt sm" id="up" title="Subir">↑</button><button class="btn alt sm" id="dn" title="Bajar">↓</button><button class="btn alt sm" id="dc">Borrar</button></div>
+   </aside>
+   <section>
+    <div class="tb">
+      <button data-cmd="bold" title="Negrita"><b>B</b></button>
+      <button data-cmd="italic" title="Cursiva"><i>I</i></button>
+      <button data-blk="h1" title="Título">H1</button>
+      <button data-blk="h2" title="Subtítulo">H2</button>
+      <button data-blk="p" title="Párrafo">¶</button>
+      <button data-cmd="justifyLeft" title="Izquierda">⇤</button>
+      <button data-cmd="justifyCenter" title="Centrar">↔</button>
+      <button id="foc" title="Modo concentración">Concentración</button>
+      <button id="txt" class="hide" title="Exportar">Exportar TXT</button>
+    </div>
+    <input class="ctitle" id="ct" value="${esc(c.title)}" placeholder="Título del capítulo" aria-label="Título del capítulo">
+    <div class="page" id="pg" contenteditable="true" role="textbox" aria-multiline="true" spellcheck="true">${c.html}</div>
+    <div class="status"><span id="wc"></span><span id="sv">Guardado</span></div>
+   </section>
+  </div>`;
+  const pg=$('#pg'),ct=$('#ct');
+  const counts=()=>{$('#wc').textContent=`${wc(pg.innerHTML).toLocaleString('es-AR')} palabras · ${txt(pg.innerHTML).length.toLocaleString('es-AR')} caracteres`};
+  const commit=()=>{c.html=pg.innerHTML;c.title=ct.value;c.updated=p.updated=Date.now();save();$('#sv').textContent='Guardado'};
+  const changed=()=>{$('#sv').textContent='Guardando…';counts();clearTimeout(timer);cur=commit;timer=setTimeout(()=>{commit();cur=null},700);
+    const l=document.querySelector(`[data-c="${c.id}"]`);if(l)l.textContent=ct.value||'Sin título'};
+  pg.oninput=changed;ct.oninput=changed;counts();
+  if(!c.html)pg.focus();
+  document.querySelectorAll('.tb [data-cmd]').forEach(b=>{b.onmousedown=e=>{e.preventDefault();document.execCommand(b.dataset.cmd);changed()}});
+  document.querySelectorAll('.tb [data-blk]').forEach(b=>{b.onmousedown=e=>{e.preventDefault();document.execCommand('formatBlock',false,b.dataset.blk);changed()}});
+  $('#foc').onclick=()=>document.body.classList.toggle('focus');
+  $('#addc').onclick=()=>{flush();const n={id:uid(),title:`Capítulo ${p.chapters.length+1}`,html:'',updated:Date.now()};p.chapters.push(n);save();location.hash=`#/editor/${p.id}/${n.id}`};
+  const mv=d=>{flush();const j=i+d;if(j<0||j>=p.chapters.length)return;[p.chapters[i],p.chapters[j]]=[p.chapters[j],p.chapters[i]];save();route()};
+  $('#up').onclick=()=>mv(-1);$('#dn').onclick=()=>mv(1);
+  $('#dc').onclick=()=>{if(confirm(`¿Borrar "${c.title||'Sin título'}"?`)){cur=null;clearTimeout(timer);p.chapters.splice(i,1);save();location.hash=`#/editor/${p.id}`;route()}};
+  $('#txt').onclick=()=>{flush();dl(p.chapters.map(x=>`${x.title}\n\n${txt(x.html)}`).join('\n\n* * *\n\n'),`${p.title}.txt`,'text/plain')};
+}
+addEventListener('beforeunload',flush);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
+
+/* ---------- Copia de seguridad y tema ---------- */
+function dl(data,name,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('#exp').onclick=()=>{flush();dl(JSON.stringify(S,null,1),`ink-and-ideas-${new Date().toISOString().slice(0,10)}.json`,'application/json')};
+$('#imp').onclick=()=>$('#file').click();
+$('#file').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  f.text().then(t=>{
+    const d=JSON.parse(t);
+    if(!Array.isArray(d.projects))throw 0;
+    if(confirm('Esto reemplaza lo que hay en este dispositivo. ¿Continuar?')){S=Object.assign({},empty,d);save();applyTheme();route()}
+  }).catch(()=>alert('El archivo no es una copia válida.'));
+  e.target.value='';
+};
+function applyTheme(){document.documentElement.dataset.theme=S.theme;$('#theme').value=S.theme}
+$('#theme').onchange=e=>{S.theme=e.target.value;save();applyTheme()};
+applyTheme();route();
+</script>
+</body>
+</html>
