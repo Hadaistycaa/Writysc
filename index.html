@@ -122,7 +122,6 @@ dialog input,dialog select,dialog textarea{width:100%;background:var(--bg);borde
 const KEY='inkideas_v1';
 const TYPES=['Novela','Cuento','Colección de relatos','Poesía','Diario personal','Fanfiction','Proyecto de fantasía','Proyecto experimental'];
 const STATES=['Idea','Escribiendo','Revisando','Terminado'];
-const QUOTES=['Escribir es descubrir lo que todavía no sabías que pensabas.','Una página imperfecta se puede corregir; una en blanco, no.','Hoy basta con una frase.','Todo mundo empezó con una idea pequeña.','Primero escribí; después, decidí si estaba bien.'];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
@@ -161,10 +160,9 @@ function viewHome(){
   S.projects.forEach(p=>p.chapters.forEach(c=>all.push({p,c})));
   all.sort((x,y)=>y.c.updated-x.c.updated);
   const last=all[0];
-  const q=QUOTES[new Date().getDate()%QUOTES.length];
   const total=S.projects.reduce((n,p)=>n+pWords(p),0);
   $('#view').innerHTML=`
-  <div class="head"><div><h1>Mi escritorio</h1><p class="quote">“${q}”</p></div>
+  <div class="head"><div><h1>Mi escritorio</h1></div>
     <div class="row">
       ${last?`<a class="btn" style="text-decoration:none" href="#/editor/${last.p.id}/${last.c.id}">Seguir escribiendo</a>`:''}
       <button class="btn ${last?'alt':''}" id="np">Nuevo proyecto</button>
